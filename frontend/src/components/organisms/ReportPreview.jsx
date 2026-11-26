@@ -10,8 +10,7 @@ const PAPER_ROWS = 6;
 const SHEET_ROWS = 10;
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const FIFA_COVER = publicAssetUrl("/reports/fifa-compliance-report-cover.png", BASE);
-const FIFA_MAP = publicAssetUrl("/reports/fifa-map-view-reference.svg", BASE);
-const FIFA_DESIGN = publicAssetUrl("/Assets/places/stadium-king-fahad-sports-city.jpg", BASE);
+const FIFA_DESIGN = publicAssetUrl("/reports/king-salman-3d-model.jpg", BASE);
 
 const show = (c, v) => (c.kind === "pct" && typeof v === "number" ? `${Math.round(v * 100)}%` : c.kind === "num" && typeof v === "number" ? num(v) : v ?? "");
 const right = (c) => c.kind === "num" || c.kind === "year" || c.kind === "pct";
@@ -141,50 +140,74 @@ function FifaCoverPreview({ report }) {
   );
 }
 
+const pct = (part, whole) => `${whole ? Math.round((part / whole) * 100) : 0}%`;
+
+/** The FIFA report's visual pages in brief: the Overview's figures, the 3D design review and the requirement watch. */
 function FifaVisualPreview({ report }) {
-  const d = report.fifaVisuals?.design || {};
+  const v = report.fifaVisuals || {};
+  const o = v.overview;
+  const d = v.design;
+  const scenarios = v.scenarios || [];
   return (
     <section className="rp-fifa-visuals" aria-label="FIFA report visuals preview">
       <article className="rp-fifa-visual-card">
-        <h3>Overview map snapshot</h3>
-        <p>From the Overview page, with the same programme color codes.</p>
-        <img src={FIFA_MAP} alt="Overview map with color-coded stadium status markers" />
+        <h3>Programme overview</h3>
+        <p>
+          {pct(o.compliant, o.inScope)} of {num(o.inScope)} in-scope requirements across {v.stadiums} stadiums are accepted by a reviewer;{" "}
+          {num(o.needsAttention)} need attention.
+        </p>
         <ul className="rp-fifa-legend">
-          <li className="critical">
+          <li className="pass">
             <i />
-            Critical
+            Compliant: {num(o.compliant)}
           </li>
-          <li className="material">
+          <li className="review">
             <i />
-            Material
+            Awaiting review: {num(o["evidence-submitted"])}
+          </li>
+          <li className="fail">
+            <i />
+            Not fulfilled: {num(o["non-compliant"])}
           </li>
           <li className="manageable">
             <i />
-            Manageable
-          </li>
-          <li className="controlled">
-            <i />
-            Controlled
+            Not assessed: {num(o.unassessed)}
           </li>
         </ul>
       </article>
       <article className="rp-fifa-visual-card">
-        <h3>3D design capture</h3>
-        <p>Stadium design image with the review color codes used in the 3D view.</p>
-        <img src={FIFA_DESIGN} alt="Stadium design capture from the 3D review view" />
-        <ul className="rp-fifa-legend">
-          <li className="pass">
-            <i />
-            Pass: {d.pass || 0}
-          </li>
-          <li className="fail">
-            <i />
-            Fail: {d.fail || 0}
-          </li>
-          <li className="review">
-            <i />
-            Needs review: {d.review || 0}
-          </li>
+        <h3>3D design review</h3>
+        <p>{d ? `King Salman International Stadium, Rev ${d.revision}: the results recorded in the register.` : "King Salman International Stadium. The design review has not been recorded yet."}</p>
+        <img src={FIFA_DESIGN} alt="The King Salman International Stadium 3D model with its check pins" />
+        {d && (
+          <ul className="rp-fifa-legend">
+            <li className="pass">
+              <i />
+              Pass: {d.pass}
+            </li>
+            <li className="fail">
+              <i />
+              Fail: {d.fail}
+            </li>
+            <li className="review">
+              <i />
+              Needs review: {d.review}
+            </li>
+          </ul>
+        )}
+      </article>
+      <article className="rp-fifa-visual-card">
+        <h3>Requirement watch</h3>
+        <p>
+          {(v.changes || []).length} applied to the register · {scenarios.length} what-if changes with their impact previewed.
+        </p>
+        <ul className="rp-fifa-legend column">
+          {scenarios.slice(0, 4).map((s) => (
+            <li key={s.id} className={s.reopened ? "fail" : "manageable"}>
+              <i />
+              {s.title}: {s.reopened ? `${s.reopened} would reopen` : `${s.stadiums} stadiums re-checked`}
+            </li>
+          ))}
         </ul>
       </article>
     </section>

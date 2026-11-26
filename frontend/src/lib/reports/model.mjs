@@ -606,6 +606,9 @@ export function buildReport(config, data) {
             alerts: data.alerts.length,
             watchChanges: data.changes.length,
             design: data.designReview,
+            overview: data.overview,
+            changes: data.changes,
+            scenarios: data.scenarios,
           }
         : null,
   };

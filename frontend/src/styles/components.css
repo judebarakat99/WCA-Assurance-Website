@@ -2500,7 +2500,7 @@ a.abrief-cta:hover b {
 }
 .rp-fifa-visuals {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .rp-fifa-visual-card {
@@ -2542,6 +2542,9 @@ a.abrief-cta:hover b {
   font-size: 11.5px;
   font-weight: 600;
   color: #1f2330;
+}
+.rp-fifa-legend.column {
+  flex-direction: column;
 }
 .rp-fifa-legend li {
   display: inline-flex;

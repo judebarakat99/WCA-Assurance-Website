@@ -5,14 +5,17 @@ import { EXPOSURE, nextGate, schedulePosition, stadiumExposure } from "@/lib/dom
 import { dueDate, formatDue, mitigationAction, ownerFor } from "@/lib/domain/mitigation.mjs";
 import { FAMILIES, REGISTER_DATE } from "@/lib/register/data.mjs";
 import { KIND, SITE_CONDITIONS, isLogged, loggedOn } from "@/lib/domain/siteConditions.mjs";
-import { appliedChanges, currentRequirement } from "@/lib/domain/requirementVersions.mjs";
+import { assuranceMap } from "@/lib/domain/cityAssurance.mjs";
+import { changeImpact } from "@/lib/domain/requirementChange.mjs";
+import { CHANGE_SCENARIOS, appliedChanges, currentRequirement } from "@/lib/domain/requirementVersions.mjs";
 import { oversightSnapshot } from "@/lib/oversight/status.mjs";
 import { allAlerts } from "@/lib/store/alerts";
 import { getAssessments } from "@/lib/store/assessments";
 import { criterionText, plain, shortDate, statusKey, STATUS_WORD } from "@/lib/reports/text.mjs";
 
 /**
- * { now, registerDate, cities, families, stadiums, owners, alerts, documents, exposure, schedule }.
+ * { now, registerDate, cities, families, stadiums, owners, alerts, documents, exposure, schedule, oversight,
+ *   siteConditions, designReview, changes, overview, scenarios }.
  * Each stadium carries its in-scope requirements as rows (status, recorded value, owner, exposure class,
  * next step and due date); counts and findings in a report are built from those rows.
  * documents: the filed intake documents to list in a stadium report (pass filedDocuments()).
@@ -143,6 +146,28 @@ export function loadReportData({ now = new Date(), documents = [] } = {}) {
   // Requirement changes applied to the register.
   const changes = appliedChanges().map((c) => ({ id: c.changeId, requirementId: c.requirementId, title: currentRequirement(c.requirementId)?.title || c.requirementId, version: c.version, required: criterionText(c.criterion), on: shortDate(c.on) }));
 
+  // The Overview page's figures: the programme total and each host city, as the map shows them.
+  const map = assuranceMap(records);
+  const overview = {
+    ...map.programme,
+    cities: map.cities.map((c) => ({ id: c.id, name: c.name, stadiums: c.stadiums.length, ...c.assurance })),
+  };
+
+  // The what-if requirement changes on the Overview's change panel that are not applied yet, with what each would do.
+  const appliedIds = new Set(changes.map((c) => c.id));
+  const scenarios = CHANGE_SCENARIOS.filter((s) => !appliedIds.has(s.id) && currentRequirement(s.requirementId)).map((s) => {
+    const impact = changeImpact(s, records);
+    return {
+      id: s.id,
+      requirementId: s.requirementId,
+      title: s.title,
+      from: criterionText(impact.before.criterion),
+      to: criterionText(impact.after.criterion),
+      stadiums: impact.counts.stadiums,
+      reopened: impact.counts.reopened,
+    };
+  });
+
   const owners = [...new Set(stadiums.flatMap((s) => s.rows.map((r) => r.owner)))].sort();
   const families = FAMILIES.filter((f) => f.forStadiums).map((f) => ({
     id: f.id,
@@ -168,5 +193,7 @@ export function loadReportData({ now = new Date(), documents = [] } = {}) {
     siteConditions,
     designReview,
     changes,
+    overview,
+    scenarios,
   };
 }

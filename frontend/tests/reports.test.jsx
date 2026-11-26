@@ -1,5 +1,7 @@
 import { beforeEach, test } from "vitest";
 import assert from "node:assert/strict";
+import { assuranceMap } from "@/lib/domain/cityAssurance.mjs";
+import { CHANGE_SCENARIOS } from "@/lib/domain/requirementVersions.mjs";
 import { reviewQueue } from "@/lib/domain/reviewQueue.mjs";
 import { loadReportData } from "@/lib/reports/data.js";
 import { renderReport } from "@/lib/reports/export.js";
@@ -40,4 +42,20 @@ test("a stadium report renders to Word and Excel", async () => {
     const bytes = await renderReport(report, format);
     assert.ok(bytes.byteLength > 1000 || bytes.size > 1000, format);
   }
+});
+
+test("the FIFA report shows the Overview's figures and the what-if changes", () => {
+  const data = loadReportData({ now: new Date("2026-11-26T00:00:00Z") });
+  const v = buildReport({ scope: "fifa", target: null, narrow: null }, data).fifaVisuals;
+  const { programme, cities } = assuranceMap(getAssessments());
+  assert.equal(v.overview.inScope, programme.inScope);
+  assert.equal(v.overview.compliant, programme.compliant);
+  assert.equal(v.overview.needsAttention, reviewQueue(getAssessments()).length);
+  assert.deepEqual(
+    v.overview.cities.map((c) => c.needsAttention),
+    cities.map((c) => c.assurance.needsAttention),
+  );
+  assert.equal(v.scenarios.length, CHANGE_SCENARIOS.length);
+  assert.ok(v.scenarios.every((s) => s.from && s.to && s.stadiums > 0));
+  assert.equal(v.design, null);
 });
