@@ -88,23 +88,6 @@
         18.216
       ],
       "region": "'Asir Region"
-    },
-    {
-      "id": "neom",
-      "name": "NEOM",
-      "populationMillions": 0.3,
-      "populationNote": "Population expected by 2030",
-      "roomKeys": 24438,
-      "sourceId": "alrajhi-wc2034-economy-2024-12",
-      "pages": [
-        6,
-        10
-      ],
-      "coordinates": [
-        35.25,
-        28.0
-      ],
-      "region": "Tabuk Region"
     }
   ],
   "stadiums": [
@@ -374,25 +357,6 @@
         "accuracy": "mapped",
         "source": "OpenStreetMap way/591498494"
       }
-    },
-    {
-      "id": "neom",
-      "name": "NEOM Stadium",
-      "cityId": "neom",
-      "grossCapacity": 46010,
-      "status": "planned",
-      "completionYear": 2032,
-      "highestMatch": "quarter-final",
-      "sourceId": "alrajhi-wc2034-economy-2024-12",
-      "page": 8,
-      "location": {
-        "coordinates": [
-          35.4,
-          28.1
-        ],
-        "accuracy": "approximate",
-        "source": "Placed by hand from public descriptions of the site; not surveyed"
-      }
     }
   ],
   "otherAssets": [
@@ -426,5 +390,5 @@
       ]
     }
   ],
-  "coordinatesNote": "City coordinates are approximate city centres ([longitude, latitude]); NEOM is placed at its approximate area. Stadium locations are either 'mapped' (taken from an OpenStreetMap feature, reference given) or 'approximate' (placed by hand for planned or unmapped sites; good to a few kilometres at best). Neither is surveyed; do not use for anything beyond the overview map."
+  "coordinatesNote": "City coordinates are approximate city centres ([longitude, latitude]). Stadium locations are either 'mapped' (taken from an OpenStreetMap feature, reference given) or 'approximate' (placed by hand for planned or unmapped sites; good to a few kilometres at best). Neither is surveyed; do not use for anything beyond the overview map."
 }

@@ -9,12 +9,12 @@ import regions from "../../data/geo/sa-regions.geo.json" with { type: "json" };
 
 test("the register rolls up by city: every stadium in scope, and the counts add up", () => {
   const map = assuranceMap(seedAssessments());
-  assert.equal(map.cities.length, 5);
+  assert.equal(map.cities.length, 4);
   assert.ok(map.cities.every((c) => c.coordinates.length === 2));
   const total = map.cities.reduce((a, c) => a + c.assurance.inScope, 0);
   assert.equal(total, map.programme.inScope);
   const notApplicable = complianceRows().filter((r) => r.status === "Not applicable").length;
-  assert.equal(map.programme.inScope, 15 * 123 - notApplicable);
+  assert.equal(map.programme.inScope, 14 * 123 - notApplicable);
   assert.ok(map.programme.compliant > 0 && map.programme["non-compliant"] > 0);
 });
 
@@ -24,7 +24,7 @@ test("pillar filter narrows the scope to one chapter", () => {
   const pre = assuranceMap(records, "Pre-construction decisions").programme.inScope;
   const lighting = assuranceMap(records, "Lighting and power supply").programme.inScope;
   assert.ok(pre > 0 && lighting > 0 && pre + lighting < all);
-  assert.ok(pre <= 15 * 11 && lighting <= 15 * 7); // 11 and 7 stadium checks in those chapters
+  assert.ok(pre <= 14 * 11 && lighting <= 14 * 7); // 11 and 7 stadium checks in those chapters
 });
 
 test("the demo data is the register, deterministic, and further along for stadiums due earlier", () => {
@@ -32,21 +32,21 @@ test("the demo data is the register, deterministic, and further along for stadiu
   assert.deepEqual(a, sampleAssessments());
   assert.deepEqual(a, seedAssessments());
   const early = FACILITY_REGISTER.stadiums.find((s) => s.id === "king-fahad-sports-city"); // due 2026
-  const late = FACILITY_REGISTER.stadiums.find((s) => s.id === "neom"); // due 2032
+  const late = FACILITY_REGISTER.stadiums.find((s) => s.id === "king-khalid-university"); // due 2032
   assert.ok(stadiumAssurance(early, a).coverage > stadiumAssurance(late, a).coverage);
 });
 
 test("timeline counts only stadiums due complete by the chosen year", () => {
   const records = sampleAssessments();
   const all = assuranceMap(records);
-  assert.equal(all.due, 15);
+  assert.equal(all.due, 14);
   const y2026 = assuranceMap(records, null, 2026);
   assert.equal(y2026.due, 2); // King Fahad Sports City and Aramco
   assert.equal(
     y2026.cities.reduce((n, c) => n + c.stadiums.length, 0),
-    15,
+    14,
   ); // all still listed
-  assert.equal(y2026.cities.find((c) => c.id === "neom").dueCount, 0);
+  assert.equal(y2026.cities.find((c) => c.id === "abha").dueCount, 0);
   assert.ok(y2026.programme.inScope < all.programme.inScope);
   assert.equal(assuranceMap(records, null, 2029).due, 6);
   assert.deepEqual(assuranceMap(records, null, 2034).programme, all.programme);

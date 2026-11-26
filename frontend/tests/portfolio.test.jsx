@@ -34,15 +34,15 @@ test("portfolio rows, risk order and headline figures", () => {
   loadSampleAssessments();
   const checks = { ...localSeed().checks, "king-fahad-sports-city": kfsc() };
   const p = portfolio(getAssessments(), checks, null, 2026);
-  assert.equal(p.rows.length, 15);
+  assert.equal(p.rows.length, 14);
   const ranks = { bad: 0, warn: 1, good: 2, mute: 3 };
   for (let i = 1; i < p.rows.length; i++) assert.ok(ranks[p.rows[i - 1].risk] <= ranks[p.rows[i].risk]);
   const kf = p.rows.find((r) => r.id === "king-fahad-sports-city");
   assert.equal(kf.risk, "bad");
   assert.equal(kf.issues.claims, 1);
   assert.match(kf.schedule.label, /^\+\d+ days$/);
-  assert.equal(p.rows.find((r) => r.id === "neom").schedule.label, "No plan on file");
-  assert.equal(p.kpis.atRisk.total, 15);
+  assert.equal(p.rows.find((r) => r.id === "king-salman-international").schedule.label, "No plan on file");
+  assert.equal(p.kpis.atRisk.total, 14);
   assert.equal(
     p.kpis.issues.total,
     p.rows.reduce((t, r) => t + r.issues.total, 0),
@@ -50,7 +50,7 @@ test("portfolio rows, risk order and headline figures", () => {
   assert.equal(p.kpis.milestones.horizon, 2028);
   assert.equal(
     p.cities.reduce((t, c) => t + c.count, 0),
-    15,
+    14,
   );
 });
 

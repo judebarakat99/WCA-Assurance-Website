@@ -16,13 +16,13 @@ import {
 
 test("register matches the bid's headline counts", () => {
   const s = registerSummary();
-  assert.equal(s.cities, 5);
-  assert.equal(s.stadiums, 15);
+  assert.equal(s.cities, 4);
+  assert.equal(s.stadiums, 14);
   assert.ok(s.seats > 728000, `${s.seats} seats`);
-  assert.deepEqual(s.byStatus, { "existing-refurbishment": 4, "under-construction": 3, planned: 8 });
+  assert.deepEqual(s.byStatus, { "existing-refurbishment": 4, "under-construction": 3, planned: 7 });
   const perCity = Object.fromEntries(cityRecords().map((c) => [c.id, c.stadiums.length]));
-  assert.deepEqual(perCity, { riyadh: 8, jeddah: 4, "al-khobar": 1, abha: 1, neom: 1 });
-  assert.equal(s.roomKeys, 232023);
+  assert.deepEqual(perCity, { riyadh: 8, jeddah: 4, "al-khobar": 1, abha: 1 });
+  assert.equal(s.roomKeys, 207585);
 });
 
 test("every record is sourced and uses known categories", () => {

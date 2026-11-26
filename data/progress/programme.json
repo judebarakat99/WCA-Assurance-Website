@@ -121,14 +121,6 @@
       "spent": 0,
       "reported": 0,
       "phase": "Design"
-    },
-    "neom": {
-      "start": "2026-04-01",
-      "finish": "2032-09-30",
-      "budget": 4800,
-      "spent": 110,
-      "reported": 2,
-      "phase": "Enabling works"
     }
   }
 }

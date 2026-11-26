@@ -51,12 +51,13 @@ const OPENING = [
       return ".abrief";
     },
     say: () => {
-      const p = now().programme;
-      return `Saudi Arabia will host the 2034 World Cup in fifteen stadiums across five cities. This view answers one question: how much of what FIFA requires is proven? Of ${p.inScope} requirements that apply to the stadiums, ${pct(p.assured)} percent are accepted by a reviewer. ${pct(p.coverage)} percent have been assessed at all. Nothing counts until a reviewer accepts the evidence. These figures are sample data for the demonstration.`;
+      const m = now();
+      const p = m.programme;
+      return `Saudi Arabia will host the 2034 World Cup in ${m.stadiumCount} stadiums across ${m.cities.length} cities. This view answers one question: how much of what FIFA requires is proven? Of ${p.inScope} requirements that apply to the stadiums, ${pct(p.assured)} percent are accepted by a reviewer. ${pct(p.coverage)} percent have been assessed at all. Nothing counts until a reviewer accepts the evidence. These figures are sample data for the demonstration.`;
     },
   },
   {
-    title: "Five host cities",
+    title: "The host cities",
     run: () => {
       home({ city: null, pillar: null, year: 2034 });
       return ".amap";

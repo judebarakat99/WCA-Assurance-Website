@@ -17,7 +17,7 @@ const configFor = (scope, data) => ({ scope, target: targetsFor(scope, data)[0]?
 
 test("every report kind builds from the shared data, with a title and content", () => {
   const data = loadReportData({ now: new Date("2026-11-26T00:00:00Z") });
-  assert.equal(data.stadiums.length, 15);
+  assert.equal(data.stadiums.length, 14);
   for (const s of SCOPES) {
     const config = configFor(s.id, data);
     assert.ok(isComplete(config), s.id);

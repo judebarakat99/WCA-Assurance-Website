@@ -10,7 +10,7 @@ function photo(id) {
   return p && { ...p, src: publicAssetUrl(`/Assets/places/${p.file}`, BASE), credit: `${p.author} · ${p.license}` };
 }
 
-/** A host city's photo, or null when there is no free photo (NEOM). */
+/** A host city's photo, or null when there is no free photo. */
 export const cityPhoto = (cityId) => photo(`city-${cityId}`);
 
 /**

@@ -29,13 +29,13 @@ test("the planned S-curve runs from 0 to 100", () => {
 
 test("without checks every stadium uses its reported progress", () => {
   const d = delivery({});
-  assert.equal(d.rows.length, 15);
+  assert.equal(d.rows.length, 14);
   assert.equal(d.totals.verified, 0);
   const kfsc = row(d, "king-fahad-sports-city");
   assert.equal(kfsc.actual, 70);
   assert.equal(kfsc.status, "on-track");
   assert.equal(row(d, "new-murabba").status, "not-started");
-  assert.equal(row(d, "neom").status, "early");
+  assert.equal(row(d, "roshn").status, "early");
   // Cost: value of work done over spend; forecast = budget / CPI.
   assert.equal(kfsc.earnedValue, 1295);
   assert.equal(kfsc.cpi, 1.13);

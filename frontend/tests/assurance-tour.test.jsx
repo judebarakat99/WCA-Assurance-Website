@@ -45,7 +45,7 @@ test("the review step decides one item, once, and the map moves", () => {
 test("tour destinations resolve to app paths", () => {
   assert.equal(pathFor("home"), "/");
   assert.equal(pathFor("review?city=riyadh"), "/review?city=riyadh");
-  assert.equal(pathFor("facility-neom"), "/facilities/neom");
+  assert.equal(pathFor("facility-aramco"), "/facilities/aramco");
 });
 
 test("the change steps preview first, then apply once and fill the queue", async () => {

@@ -24,7 +24,7 @@ test("impact preview: compliant values that fail the new criterion reopen; nothi
   const records = sampleAssessments();
   const impact = changeImpact(scenarioById("CHG-PRESS-500"), records);
   assert.equal(impact.after.version, impact.before.version + 1);
-  assert.equal(impact.counts.stadiums, 15); // the press conference room applies to every stadium
+  assert.equal(impact.counts.stadiums, 14); // the press conference room applies to every stadium
   assert.ok(impact.counts.reopened > 0);
   for (const r of impact.rows) {
     if (r.outcome === "reopened") assert.equal(r.record.status, "compliant");

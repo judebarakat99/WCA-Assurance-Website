@@ -83,7 +83,7 @@ function CityTable({ city }) {
   );
 }
 
-/** Facility register: 15 stadiums across 5 host cities, with declared capacity checks. */
+/** Facility register: the stadiums across the host cities, with declared capacity checks. */
 export default function FacilityRegister() {
   const cities = cityRecords();
   return (

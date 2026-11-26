@@ -485,7 +485,7 @@ function evidenceAnswer(family, records) {
     `${family ? `${family.name}: ` : ""}the register asks for ${evidence.map((e) => e.toLowerCase()).join("; ")}, for each of ${plural(reqs.length, "requirement")}.`,
     "",
     bullets([
-      `Across the 15 stadiums, ${fmtN(missing)} of ${fmtN(total)} requirements in scope${family ? " for this chapter" : ""} have no evidence on record yet.`,
+      `Across the ${FACILITY_REGISTER.stadiums.length} stadiums, ${fmtN(missing)} of ${fmtN(total)} requirements in scope${family ? " for this chapter" : ""} have no evidence on record yet.`,
       "Open a stadium page to record evidence against a requirement, or add a document on the Evidence page.",
     ]),
   ];
@@ -826,7 +826,7 @@ const OWNERS = [...new Set(FAMILIES.map((f) => f.defaultOwner).filter(Boolean))]
 const PAGES = [
   [
     /\b(overview|map|home)\b/,
-    "Overview: the assurance map of the five host cities, with a toggle to the national portfolio. Hover a city or stadium for its figures; Load sample data fills the demo.",
+    "Overview: the assurance map of the host cities, with a toggle to the national portfolio. Hover a city or stadium for its figures; Load sample data fills the demo.",
   ],
   [
     /\b(review queue|queue)\b/,

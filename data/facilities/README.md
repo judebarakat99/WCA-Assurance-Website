@@ -1,7 +1,7 @@
 # Facility register
 
 `register.json` lists the programme's facilities as declared in Saudi Arabia's
-FIFA World Cup 2034 bid: 15 stadiums across 5 host cities, with totals for
+FIFA World Cup 2034 bid, without NEOM Stadium: 14 stadiums across 4 host cities, with totals for
 training sites, fan festival sites and airports. The Compliance page renders it
 through `frontend/src/lib/domain/facilities.mjs`.
 
