@@ -12,6 +12,7 @@
 //   unassessed nothing on record → to be assessed against the new version
 import { assessmentKey, evaluate, stadiumApplicability } from "@/lib/domain/assessment.mjs";
 import { FACILITY_REGISTER } from "@/lib/domain/facilities.mjs";
+import { inArea } from "@/lib/domain/readinessDomains.mjs";
 import { currentRequirement, nextVersion } from "@/lib/domain/requirementVersions.mjs";
 
 export const OUTCOME_LABEL = {
@@ -134,13 +135,13 @@ export function outcomeTone(row) {
  * when a requirement area other than the changed one is selected.
  */
 export function withImpact(map, impact, pillar = null) {
-  const inArea = !pillar || pillar === impact.before.category;
+  const inSelectedArea = inArea(impact.before, pillar);
   const rowOf = Object.fromEntries(impact.rows.map((r) => [r.stadium.id, r]));
   const sum = { stadiums: 0, reopened: 0, flipped: 0, compliant: 0, inScope: 0 };
   const cities = map.cities.map((city) => {
     const t = { stadiums: 0, reopened: 0, flipped: 0, carried: 0 };
     const stadiums = city.stadiums.map((s) => {
-      const row = inArea ? rowOf[s.id] : null;
+      const row = inSelectedArea ? rowOf[s.id] : null;
       if (!row) return { ...s, impact: null, tone: "mute" };
       if (s.due) {
         t.stadiums++;
@@ -164,5 +165,5 @@ export function withImpact(map, impact, pillar = null) {
     assuredBefore: map.programme.assured,
     assuredAfter: sum.inScope ? (sum.compliant - sum.reopened) / sum.inScope : 0,
   };
-  return { ...map, cities, impact: { ...impact, inArea, programme } };
+  return { ...map, cities, impact: { ...impact, inArea: inSelectedArea, programme } };
 }

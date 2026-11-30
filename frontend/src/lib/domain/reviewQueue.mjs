@@ -6,6 +6,7 @@
 // Evidence just confirmed on the Evidence page comes first. Then ordered by
 // delivery date (earliest stadium first), then by what the
 // evidence suggests: a failed check is most likely to end non-compliant.
+import { inArea } from "@/lib/domain/readinessDomains.mjs";
 import { stadiumRequirements } from "@/lib/domain/assessment.mjs";
 import { FACILITY_REGISTER } from "@/lib/domain/facilities.mjs";
 
@@ -37,7 +38,7 @@ function reasonOf(record) {
 
 /**
  * Items needing attention, filtered. Every filter is optional:
- * cityId, category (requirement family), year (stadiums due complete by then), status
+ * cityId, category (requirement area: a readiness domain or a stadium-book family), year (stadiums due complete by then), status
  * ("evidence-submitted", "non-compliant", or "reopened": back in review
  * because a requirement change made compliant evidence fail).
  */
@@ -50,7 +51,7 @@ export function reviewQueue(records, { cityId = null, stadiumId = null, category
     if (year && stadium.completionYear > year) continue;
     for (const row of stadiumRequirements(stadium)) {
       if (row.applicability.value === "not-applicable") continue;
-      if (category && row.requirement.category !== category) continue;
+      if (!inArea(row.requirement, category)) continue;
       const record = records[row.key];
       if (!record || !QUEUE_STATUSES.includes(record.status)) continue;
       if (status === "reopened" ? !(record.reopenedBy && record.status === "evidence-submitted") : status && record.status !== status)

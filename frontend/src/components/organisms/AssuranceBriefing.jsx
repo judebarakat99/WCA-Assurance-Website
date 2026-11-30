@@ -6,6 +6,7 @@ import Ring from "@/components/atoms/Ring";
 import StatusPill from "@/components/atoms/StatusPill";
 import { pct } from "@/lib/format";
 import { TIMELINE } from "@/lib/domain/cityAssurance.mjs";
+import { areaName, hasRequirements } from "@/lib/domain/readinessDomains.mjs";
 import { ReopenedLink } from "@/components/organisms/ChangeImpactPanel";
 import { loadSampleAssessments, resetAssessments } from "@/lib/store/assessments";
 import { clearIntake, loadSampleIntake } from "@/lib/store/intake";
@@ -90,15 +91,30 @@ function queueHref({ cityId, pillar, year }) {
   return s ? `/review?${s}` : "/review";
 }
 
+/** A readiness domain with no requirements in the register yet. */
+function NotInRegister({ pillar }) {
+  return (
+    <>
+      <span className="eyebrow">FIFA assurance · Saudi Arabia 2034</span>
+      <h2>{areaName(pillar)}</h2>
+      <p className="abrief-lead">
+        This readiness domain has no requirements in the register yet, so nothing is assessed against it. Stadium
+        compliance feeds Sporting Infrastructure, through the chapters of the FIFA stadium book.
+      </p>
+    </>
+  );
+}
+
 function Programme({ map, pillar, sample, reopened, onSelect }) {
   const a = map.programme;
+  if (!hasRequirements(pillar)) return <NotInRegister pillar={pillar} />;
   const focus = map.cities
     .filter((c) => c.assurance.needsAttention > 0)
     .sort((x, y) => y.assurance.needsAttention - x.assurance.needsAttention)[0];
   return (
     <>
       <span className="eyebrow">FIFA assurance · Saudi Arabia 2034</span>
-      <h2>{pillar ? `${pillar} requirements` : "Where we stand"}</h2>
+      <h2>{pillar ? `${areaName(pillar)} requirements` : "Where we stand"}</h2>
       <div className="abrief-top">
         <AssuranceRing a={a} tone={map.tone} />
         <div>
@@ -140,9 +156,14 @@ function City({ city, year, pillar, sample, onSelect }) {
         ← All host cities
       </button>
       <span className="eyebrow">
-        Host city{pillar ? ` · ${pillar}` : ""}
+        Host city{pillar ? ` · ${areaName(pillar)}` : ""}
       </span>
       <h2>{city.name}</h2>
+      {!hasRequirements(pillar) && (
+        <p className="abrief-lead">
+          {areaName(pillar)} has no requirements in the register yet; the figures below are empty until it does.
+        </p>
+      )}
       <div className="abrief-top">
         <AssuranceRing a={a} tone={city.tone} />
         <div>

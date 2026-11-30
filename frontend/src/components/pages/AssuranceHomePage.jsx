@@ -100,6 +100,7 @@ function AssuranceHome({ ui }) {
         <PillarRail active={pillar} onChange={setPillar} />
         <div className="astage">
           <PortfolioView
+            area={pillar}
             data={portfolio(records, intake.checks, pillar)}
             view={view}
             onView={setView}

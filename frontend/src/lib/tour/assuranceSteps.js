@@ -100,11 +100,11 @@ const OPENING = [
   {
     title: "One requirement area at a time",
     run: () => {
-      home({ city: CITY, pillar: "Lighting" });
+      home({ city: CITY, pillar: "Lighting and power supply" });
       return ".arail";
     },
     say: () => {
-      const c = city(now("Lighting"));
+      const c = city(now("Lighting and power supply"));
       return `The rail narrows everything to one requirement area. For lighting, ${c.name} is at ${pct(c.assurance.assured)} percent. Lighting criteria are marked provisional: they follow FIFA's 2020 lighting guide until the 2034 tournament requirements are published.`;
     },
   },

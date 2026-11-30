@@ -70,3 +70,25 @@ test("tone thresholds", () => {
   assert.equal(assuranceTone({ ...base, compliant: 2, assured: 0.2 }), "bad");
   assert.equal(assuranceTone({ ...base, compliant: 0, assured: 0 }), "mute");
 });
+
+test("readiness domains: twelve, with stadium compliance all under Sporting Infrastructure", async () => {
+  const { DOMAINS, FAMILY_AREAS, SPORTING, AREA_OPTIONS, hasRequirements } = await import("@/lib/domain/readinessDomains.mjs");
+  const { reviewQueue } = await import("@/lib/domain/reviewQueue.mjs");
+  const records = seedAssessments();
+  assert.equal(DOMAINS.length, 12);
+  assert.equal(DOMAINS[0].name, "Sporting Infrastructure");
+  assert.equal(new Set(DOMAINS.map((d) => d.id)).size, 12);
+  assert.equal(FAMILY_AREAS.length, 11);
+  const all = assuranceMap(records).programme;
+  assert.deepEqual(assuranceMap(records, SPORTING).programme, all);
+  assert.equal(reviewQueue(records, { category: SPORTING }).length, reviewQueue(records).length);
+  const sum = FAMILY_AREAS.reduce((t, f) => t + assuranceMap(records, f.id).programme.inScope, 0);
+  assert.equal(sum, all.inScope);
+  for (const d of DOMAINS.slice(1)) {
+    assert.equal(hasRequirements(d.id), false, d.name);
+    assert.equal(assuranceMap(records, d.id).programme.inScope, 0, d.name);
+    assert.equal(reviewQueue(records, { category: d.id }).length, 0, d.name);
+  }
+  // The drop-down lists everything, the 12 domains and the 11 families.
+  assert.equal(AREA_OPTIONS.length, 1 + 12 + 11);
+});

@@ -239,6 +239,7 @@ export default function AssuranceMap({ cities, year, selected, onSelect, onOpenS
   useEffect(() => {
     let map;
     let observer;
+    let resizer;
     let media;
     let retheme;
     const cityMarkers = pins.current;
@@ -355,12 +356,16 @@ export default function AssuranceMap({ cities, year, selected, onSelect, onOpenS
         }
       }
       mapRef.current = map;
+      // Fit the canvas when its box changes size (the domains rail collapses or expands).
+      resizer = new ResizeObserver(() => map.resize());
+      resizer.observe(box.current);
       // A city may already be selected (returning to the page, or the guided demo).
       if (live.current.selected) fitSelection(map, live.current.cities, live.current.selected, { duration: 0 });
     })();
     return () => {
       cancelled = true;
       observer?.disconnect();
+      resizer?.disconnect();
       if (retheme) media?.removeEventListener("change", retheme);
       cityMarkers.clear();
       stadiumMarkers.clear();

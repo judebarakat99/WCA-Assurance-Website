@@ -64,7 +64,9 @@ thin.
   rendered at build time.
 - `src/components/providers/AppRuntime`: loads the assessments once and
   connects tour navigation to the Next router.
-- `src/lib/domain/`: assurance logic — the sourced FIFA catalogue and its
+- `src/lib/domain/`: assurance logic — the 12 host-city readiness domains
+  (`readinessDomains.mjs`; the stadium book's chapters sit under Sporting
+  Infrastructure, and the other domains have no requirements yet), the sourced FIFA catalogue and its
   versions, the facility register, applicability and evaluation
   (`assessment.mjs`), city and programme roll-ups, the review queue,
   requirement-change impact and the labelled sample assessments.

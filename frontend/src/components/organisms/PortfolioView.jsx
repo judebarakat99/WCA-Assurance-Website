@@ -6,6 +6,7 @@ import MiniMap from "@/components/molecules/MiniMap";
 import ViewToggle from "@/components/molecules/ViewToggle";
 import { FACILITY_REGISTER } from "@/lib/domain/facilities.mjs";
 import { pct } from "@/lib/format";
+import { areaName, hasRequirements } from "@/lib/domain/readinessDomains.mjs";
 
 const SHOWN = 6; // exceptions shown before the rest collapse into a summary row
 const RISK_LABEL = {
@@ -171,6 +172,7 @@ function Selected({ r, onShowOnMap }) {
  * selected stadium links to its detail, its progress finding and the map.
  */
 export default function PortfolioView({
+  area = null,
   data,
   view,
   onView,
@@ -196,6 +198,12 @@ export default function PortfolioView({
             Portfolio health and exceptions at a glance, without opening each
             stadium. Select a stadium for its detail.
           </p>
+          {!hasRequirements(area) && (
+            <p className="pv-empty-note m0">
+              <b>{areaName(area)}</b> has no requirements in the register yet, so these figures are empty until it
+              does. Stadium compliance feeds Sporting Infrastructure.
+            </p>
+          )}
         </div>
         <ViewToggle view={view} onChange={onView} />
       </div>

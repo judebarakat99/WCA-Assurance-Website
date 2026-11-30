@@ -1,9 +1,9 @@
 // Assurance roll-up for the map: stadium → city → country, optionally for one
-// requirement family ("pillar"). Assured = reviewer-accepted compliant out of
+// requirement area ("pillar": a readiness domain or a stadium-book family, see readinessDomains). Assured = reviewer-accepted compliant out of
 // requirements in scope; coverage = anything assessed beyond unassessed.
 import { STATUS, stadiumRequirements } from "@/lib/domain/assessment.mjs";
 import { FACILITY_REGISTER } from "@/lib/domain/facilities.mjs";
-import { FAMILIES } from "@/lib/register/data.mjs";
+import { inArea } from "@/lib/domain/readinessDomains.mjs";
 
 const EMPTY = () => ({ inScope: 0, ...Object.fromEntries(Object.keys(STATUS).map((s) => [s, 0])) });
 
@@ -23,12 +23,12 @@ function finish(t) {
   };
 }
 
-/** Status counts for one stadium (category: null for every family). */
+/** Status counts for one stadium (category: a requirement area, null for every requirement). */
 export function stadiumAssurance(stadium, records, category = null) {
   const t = EMPTY();
   for (const row of stadiumRequirements(stadium)) {
     if (row.applicability.value === "not-applicable") continue;
-    if (category && row.requirement.category !== category) continue;
+    if (!inArea(row.requirement, category)) continue;
     t.inScope++;
     t[records[row.key]?.status || "unassessed"]++;
   }
@@ -76,17 +76,3 @@ export function assuranceMap(records, category = null, year = null) {
     stadiumCount: FACILITY_REGISTER.stadiums.length,
   };
 }
-
-/** The requirement families that apply to stadiums (the chapters of the FIFA stadium book), in book order. */
-export const PILLARS = [
-  { id: null, label: "All requirements" },
-  ...FAMILIES.filter((f) => f.forStadiums).map((f) => ({
-    id: f.name,
-    label: `${f.id} · ${f.name}`,
-    number: f.id,
-    short: f.short,
-  })),
-];
-
-/** Nothing is left to show as "coming soon": the families cover the whole book. */
-export const UPCOMING_PILLARS = [];

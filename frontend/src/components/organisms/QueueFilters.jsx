@@ -1,6 +1,7 @@
 "use client";
 
-import { PILLARS, TIMELINE } from "@/lib/domain/cityAssurance.mjs";
+import { TIMELINE } from "@/lib/domain/cityAssurance.mjs";
+import { AREA_OPTIONS } from "@/lib/domain/readinessDomains.mjs";
 import { FACILITY_REGISTER } from "@/lib/domain/facilities.mjs";
 
 // Every year on the map's timeline except the last, which means "any year".
@@ -48,7 +49,7 @@ export default function QueueFilters({ filters, set }) {
         label="Requirement area"
         value={filters.category}
         onChange={(v) => set("area", v)}
-        options={PILLARS.map((p) => [p.id || "", p.label])}
+        options={AREA_OPTIONS}
       />
       <Select
         label="Stadiums due by"
