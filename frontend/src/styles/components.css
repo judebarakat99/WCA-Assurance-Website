@@ -44,6 +44,12 @@ header.top {
   border-radius: 0;
   height: 34px;
 }
+.brand-divider {
+  flex: none;
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.4);
+}
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -292,6 +298,9 @@ summary.btn::after {
   }
   .brand .logo.bare {
     height: 28px;
+  }
+  .brand-divider {
+    height: 22px;
   }
   .brand h1 {
     font-size: 14.5px;
