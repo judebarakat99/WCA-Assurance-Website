@@ -4,13 +4,15 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
 import PageHead from "@/components/molecules/PageHead";
 import StatTiles from "@/components/molecules/StatTiles";
+import PillarRail from "@/components/organisms/PillarRail";
 import ProgressClaimList from "@/components/organisms/ProgressClaimList";
 import QueueFilters from "@/components/organisms/QueueFilters";
 import QueueItem from "@/components/organisms/QueueItem";
+import QueueStatus from "@/components/organisms/QueueStatus";
 import PageTemplate from "@/components/templates/PageTemplate";
 import { TIMELINE } from "@/lib/domain/cityAssurance.mjs";
 import { FACILITY_REGISTER } from "@/lib/domain/facilities.mjs";
-import { queueCounts, reviewQueue } from "@/lib/domain/reviewQueue.mjs";
+import { queueCounts, reviewQueue, statusBreakdown } from "@/lib/domain/reviewQueue.mjs";
 import { getAssessments } from "@/lib/store/assessments";
 import { ensureIntake, intake, needsDecision } from "@/lib/store/intake";
 import { updateMap } from "@/lib/store/state";
@@ -115,30 +117,36 @@ function Queue({ ui }) {
   const items = reviewQueue(records, filters);
   const all = queueCounts(reviewQueue(records));
   const c = queueCounts(items);
-  const filtered = Object.values(filters).some(Boolean);
+  // The donut covers every status under the other filters, so a status can be picked from it.
+  const breakdown = statusBreakdown(reviewQueue(records, { ...filters, status: null }));
+  const stadiums = new Set([...items.map((i) => i.stadium.id), ...claims.map((x) => x.stadium_id)]).size;
   return (
-    <>
+    <div className="rq-shell">
+      <PillarRail active={filters.category} onChange={(id) => set("area", id)} />
+      <div className="rq-main">
       <PageHead
         chip="Compliance · Review queue"
         title="Review queue"
         wideLead
         lead="Everything that needs a person, across all stadiums: submitted evidence waiting for a decision, and non-compliant items waiting for new evidence. Evidence just confirmed on the Evidence page comes first, then the earliest stadiums; within a stadium, evidence that fails its check comes first."
       />
-      <StatTiles
-        tiles={[
-          {
-            value: c.total + claims.length,
-            label: filtered ? `shown of ${all.total + allClaims.length}` : "need attention",
-          },
-          { value: c["evidence-submitted"], label: "awaiting review", tone: c["evidence-submitted"] ? "warn" : "" },
-          { value: c.fail, label: "evidence below criterion", tone: c.fail ? "bad" : "" },
-          {
-            value: c["non-compliant"],
-            label: "not fulfilled, awaiting new evidence",
-            tone: c["non-compliant"] ? "bad" : "",
-          },
-        ]}
-      />
+      <div className="rq-summary">
+        <QueueStatus
+          breakdown={breakdown}
+          claims={progressClaims({ ...filters, status: null }).length}
+          status={filters.status}
+          onStatus={(v) => set("status", v)}
+        />
+        <StatTiles
+          className="rq-tiles"
+          tiles={[
+            { value: `${c.total + claims.length}`, label: `shown of ${all.total + allClaims.length} in the queue` },
+            { value: c.new, label: "new from the Evidence page", tone: c.new ? "good" : "" },
+            { value: c.fail, label: "evidence below its criterion", tone: c.fail ? "bad" : "" },
+            { value: stadiums, label: stadiums === 1 ? "stadium affected" : "stadiums affected" },
+          ]}
+        />
+      </div>
       <QueueFilters filters={filters} set={set} />
       <ProgressClaimList claims={claims} />
       {items.length ? (
@@ -150,14 +158,15 @@ function Queue({ ui }) {
       ) : (
         <Empty any={all.total > 0} clear={clear} />
       )}
-    </>
+      </div>
+    </div>
   );
 }
 
 /** Cross-stadium queue of assessments awaiting a decision or remediation. */
 export default function ReviewQueuePage() {
   return (
-    <PageTemplate label="Review queue">
+    <PageTemplate label="Review queue" wide>
       {({ ui }) => (
         <Suspense fallback={null}>
           <Queue ui={ui} />

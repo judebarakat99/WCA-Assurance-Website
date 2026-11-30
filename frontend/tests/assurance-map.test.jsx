@@ -72,7 +72,7 @@ test("tone thresholds", () => {
 });
 
 test("readiness domains: twelve, with stadium compliance all under Sporting Infrastructure", async () => {
-  const { DOMAINS, FAMILY_AREAS, SPORTING, AREA_OPTIONS, hasRequirements } = await import("@/lib/domain/readinessDomains.mjs");
+  const { DOMAINS, FAMILY_AREAS, SPORTING, hasRequirements } = await import("@/lib/domain/readinessDomains.mjs");
   const { reviewQueue } = await import("@/lib/domain/reviewQueue.mjs");
   const records = seedAssessments();
   assert.equal(DOMAINS.length, 12);
@@ -89,6 +89,4 @@ test("readiness domains: twelve, with stadium compliance all under Sporting Infr
     assert.equal(assuranceMap(records, d.id).programme.inScope, 0, d.name);
     assert.equal(reviewQueue(records, { category: d.id }).length, 0, d.name);
   }
-  // The drop-down lists everything, the 12 domains and the 11 families.
-  assert.equal(AREA_OPTIONS.length, 1 + 12 + 11);
 });

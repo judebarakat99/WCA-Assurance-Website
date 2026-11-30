@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { assuranceMap } from "@/lib/domain/cityAssurance.mjs";
 import { seedAssessments, stadiumRequirements } from "@/lib/domain/assessment.mjs";
 import { FACILITY_REGISTER } from "@/lib/domain/facilities.mjs";
-import { EVIDENCE_PAGE_NOTE, QUEUE_STATUSES, queueCounts, reviewQueue } from "@/lib/domain/reviewQueue.mjs";
+import { EVIDENCE_PAGE_NOTE, QUEUE_STATUSES, queueCounts, reviewQueue, statusBreakdown } from "@/lib/domain/reviewQueue.mjs";
 
 test("the register seed's queue holds every in-scope item awaiting review or not fulfilled", () => {
   const records = seedAssessments();
@@ -67,4 +67,15 @@ test("evidence confirmed on the Evidence page comes first, marked new", () => {
   assert.equal(items[0].key, row.key);
   assert.equal(items[0].isNew, true);
   assert.equal(queueCounts(items).new, 1);
+});
+
+test("the status breakdown matches what each Showing filter lists", () => {
+  const records = seedAssessments();
+  const b = statusBreakdown(reviewQueue(records));
+  assert.equal(b.total, reviewQueue(records).length);
+  assert.equal(b.awaiting + b.nonCompliant, b.total);
+  assert.equal(b.awaiting, reviewQueue(records, { status: "evidence-submitted" }).length);
+  assert.equal(b.nonCompliant, reviewQueue(records, { status: "non-compliant" }).length);
+  assert.equal(b.reopened, reviewQueue(records, { status: "reopened" }).length);
+  assert.equal(b.partial, queueCounts(reviewQueue(records)).partial);
 });

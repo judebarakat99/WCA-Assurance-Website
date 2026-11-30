@@ -82,6 +82,24 @@ export function reviewQueue(records, { cityId = null, stadiumId = null, category
   return items;
 }
 
+/**
+ * The queue by review status, as the "Showing" filter divides it: awaiting review (of which reopened by a requirement
+ * change) and non-compliant (of which partially compliant). Pass the queue without a status filter.
+ */
+export function statusBreakdown(items) {
+  const b = { total: items.length, awaiting: 0, reopened: 0, nonCompliant: 0, partial: 0 };
+  for (const i of items) {
+    if (i.record.status === "evidence-submitted") {
+      b.awaiting++;
+      if (i.reopenedBy) b.reopened++;
+    } else {
+      b.nonCompliant++;
+      if (i.record.partial) b.partial++;
+    }
+  }
+  return b;
+}
+
 /** Counts by kind for a list of queue items. "non-compliant" includes the partially compliant ones. */
 export function queueCounts(items) {
   const c = { total: items.length, "evidence-submitted": 0, "non-compliant": 0, partial: 0, fail: 0, new: 0 };

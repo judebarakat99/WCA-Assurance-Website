@@ -1,7 +1,6 @@
 "use client";
 
 import { TIMELINE } from "@/lib/domain/cityAssurance.mjs";
-import { AREA_OPTIONS } from "@/lib/domain/readinessDomains.mjs";
 import { FACILITY_REGISTER } from "@/lib/domain/facilities.mjs";
 
 // Every year on the map's timeline except the last, which means "any year".
@@ -19,8 +18,8 @@ function Select({ label, value, onChange, options }) {
     <label className="f">
       {label}
       <select value={value || ""} onChange={(e) => onChange(e.target.value)}>
-        {options.map(([v, text, disabled]) => (
-          <option key={`${v}-${text}`} value={v} disabled={!!disabled}>
+        {options.map(([v, text]) => (
+          <option key={`${v}-${text}`} value={v}>
             {text}
           </option>
         ))}
@@ -29,7 +28,10 @@ function Select({ label, value, onChange, options }) {
   );
 }
 
-/** The review queue's filters. filters: { cityId, stadiumId, category, year, status }; set(name, value). */
+/**
+ * The review queue's filters (the requirement area is chosen on the domains sidebar).
+ * filters: { cityId, stadiumId, year, status }; set(name, value).
+ */
 export default function QueueFilters({ filters, set }) {
   return (
     <div className="filters rq-filters">
@@ -44,12 +46,6 @@ export default function QueueFilters({ filters, set }) {
         value={filters.stadiumId}
         onChange={(v) => set("stadium", v)}
         options={[["", "All stadiums"], ...FACILITY_REGISTER.stadiums.map((s) => [s.id, s.name])]}
-      />
-      <Select
-        label="Requirement area"
-        value={filters.category}
-        onChange={(v) => set("area", v)}
-        options={AREA_OPTIONS}
       />
       <Select
         label="Stadiums due by"
