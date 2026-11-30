@@ -21,7 +21,9 @@ const TABS = [
   { href: "/reports", label: "Reports" },
 ];
 
-const LOGO = publicAssetUrl("/Assets/saudi-2034-logo.svg", process.env.NEXT_PUBLIC_BASE_PATH || "");
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const LOGO = publicAssetUrl("/Assets/saudi-2034-logo.svg", BASE);
+const EY_LOGO = publicAssetUrl("/Assets/ey-logo.svg", BASE);
 
 function activeTab(pathname) {
   const p = (pathname || "/").replace(/\/+$/, "") || "/";
@@ -101,6 +103,7 @@ export default function Header() {
       <div className="wrap">
         <div className="bar">
           <div className="brand">
+            <img className="logo" src={EY_LOGO} alt="EY" width="40" height="33" />
             <img className="logo" src={LOGO} alt="Saudi 2034" width="44" height="41" />
             <div className="brand-text">
               <h1>Venue Compliance Hub</h1>
