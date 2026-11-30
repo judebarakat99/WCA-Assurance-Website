@@ -238,6 +238,17 @@ textarea {
   padding: 9px 14px;
   max-width: 100%;
 }
+/* Our own arrow, inset from the edge (the browser's sits too far right). */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
 textarea {
   width: 100%;
   min-height: 180px;

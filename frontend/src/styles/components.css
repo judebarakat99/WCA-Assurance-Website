@@ -693,7 +693,9 @@ tr:last-child td {
 .tour.dock .tour-ctl select {
   max-width: 170px;
   font-size: 12px;
-  padding: 4px 6px;
+  padding: 4px 26px 4px 8px;
+  background-position: right 8px center;
+  background-size: 10px 7px;
 }
 .tour.dock .tour-note {
   grid-column: 1/-1;
@@ -3055,8 +3057,10 @@ a.abrief-cta:hover b {
   color: var(--muted);
 }
 .rw-inline select {
-  padding: 4px 8px;
+  padding: 4px 26px 4px 8px;
   font-size: 12px;
+  background-position: right 8px center;
+  background-size: 10px 7px;
 }
 .rw-found-actions {
   display: flex;
