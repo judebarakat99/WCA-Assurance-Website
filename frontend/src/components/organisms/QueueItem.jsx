@@ -55,13 +55,12 @@ export default function QueueItem({ item }) {
             </>
           )}
         </div>
-        <div>
-          <StatusPill className="rq-status" tone={REASON_TONE[reason]}>
-            {QUEUE_REASON[reason]}
-          </StatusPill>
-        </div>
       </div>
-      <div className="rq-act">
+      <div className="rq-side">
+        <StatusPill className="rq-status" tone={REASON_TONE[reason]}>
+          {QUEUE_REASON[reason]}
+        </StatusPill>
+        <div className="rq-act">
         {record.status === "evidence-submitted" ? (
           <>
             <button type="button" className="primary" onClick={() => decide(item, "compliant")}>
@@ -79,6 +78,7 @@ export default function QueueItem({ item }) {
             Record new evidence
           </Link>
         )}
+        </div>
       </div>
     </li>
   );
