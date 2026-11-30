@@ -103,7 +103,7 @@ export default function Header() {
       <div className="wrap">
         <div className="bar">
           <div className="brand">
-            <img className="logo" src={EY_LOGO} alt="EY" width="40" height="33" />
+            <img className="logo bare" src={EY_LOGO} alt="EY" width="40" height="33" />
             <img className="logo" src={LOGO} alt="Saudi 2034" width="44" height="41" />
             <div className="brand-text">
               <h1>Venue Compliance Hub</h1>
