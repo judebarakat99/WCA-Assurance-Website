@@ -22,7 +22,8 @@ const TABS = [
 ];
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const LOGO = publicAssetUrl("/Assets/saudi-2034-logo.svg", BASE);
+// The Saudi 2034 emblem without its wordmark, with its navy details in white for the dark header.
+const LOGO = publicAssetUrl("/Assets/saudi-2034-emblem-on-dark.svg", BASE);
 const EY_LOGO = publicAssetUrl("/Assets/ey-logo.svg", BASE);
 
 function activeTab(pathname) {
@@ -104,7 +105,7 @@ export default function Header() {
         <div className="bar">
           <div className="brand">
             <img className="logo bare" src={EY_LOGO} alt="EY" width="40" height="33" />
-            <img className="logo" src={LOGO} alt="Saudi 2034" width="44" height="41" />
+            <img className="logo bare" src={LOGO} alt="Saudi 2034" width="44" height="36" />
             <div className="brand-text">
               <h1>Venue Compliance Hub</h1>
               <span className="sub">Saudi Arabia 2034</span>

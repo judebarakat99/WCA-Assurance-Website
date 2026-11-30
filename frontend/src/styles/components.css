@@ -37,7 +37,7 @@ header.top {
   border-radius: 8px;
   padding: 3px 6px;
 }
-/* A logo drawn for the dark header, shown without the white tile. */
+/* Logos drawn for the dark header, shown without a white tile. */
 .brand .logo.bare {
   background: none;
   padding: 0;
