@@ -3790,9 +3790,32 @@ details.fc-table summary {
     gap: 6px;
   }
 }
-.pp-list .pill {
+/* Handover tags: one width, the dot on the same line as the text. */
+.pp-list li > .pill {
+  display: inline-flex;
   flex: none;
+  justify-content: center;
+  min-width: 150px;
+  padding: 6px 14px;
+  gap: 7px;
   white-space: nowrap;
+}
+/* A quiet button-like link to a finding. */
+.pp-link {
+  flex: none;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pp-link:hover {
+  background: var(--sunk);
+  border-color: var(--accent);
 }
 
 /* ---------- Main-branch Overview map and portfolio styling ---------- */
@@ -4900,10 +4923,12 @@ button.rqs-row:hover {
 }
 .pp-tabs {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   margin: 26px 0 16px;
 }
+/* Same columns as the control room above: three tiles under its three, the fourth under the stage donut. */
 .pp-cost-kpis {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 340px;
   margin-bottom: 18px;
 }
 .pp-gate-table {
@@ -4970,12 +4995,14 @@ button.rqs-row:hover {
   .pp-room {
     grid-template-columns: 1fr;
   }
-  .pp-room .pp-kpis {
+  .pp-room .pp-kpis,
+  .pp-cost-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 560px) {
-  .pp-room .pp-kpis {
+  .pp-room .pp-kpis,
+  .pp-cost-kpis {
     grid-template-columns: 1fr;
   }
   .pp-stages-body {
@@ -5004,9 +5031,9 @@ button.rqs-row:hover {
 .pp-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
   margin-top: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 .pp-gate-table th {
   text-transform: none;

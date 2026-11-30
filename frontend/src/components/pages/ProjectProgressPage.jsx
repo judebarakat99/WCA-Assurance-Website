@@ -132,8 +132,8 @@ function Evidence({ d }) {
                   Reported {r.reported}% · recalculated {r.actual}%
                 </small>
               </span>
-              <Link className="small" href={`/project-progress?stadium=${encodeURIComponent(r.id)}#finding`}>
-                Finding
+              <Link className="pp-link" href={`/project-progress?stadium=${encodeURIComponent(r.id)}#finding`}>
+                View finding →
               </Link>
             </li>
           ))}
