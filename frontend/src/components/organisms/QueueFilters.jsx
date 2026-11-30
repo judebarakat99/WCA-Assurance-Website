@@ -19,8 +19,8 @@ function Select({ label, value, onChange, options }) {
     <label className="f">
       {label}
       <select value={value || ""} onChange={(e) => onChange(e.target.value)}>
-        {options.map(([v, text]) => (
-          <option key={`${v}-${text}`} value={v}>
+        {options.map(([v, text, disabled]) => (
+          <option key={`${v}-${text}`} value={v} disabled={!!disabled}>
             {text}
           </option>
         ))}

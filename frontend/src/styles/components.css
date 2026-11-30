@@ -4547,7 +4547,7 @@ a.pv-kpi:hover {
 .arail-item span {
   min-width: 0;
 }
-.arail-item:hover {
+.arail-item:hover:not(:disabled) {
   background: var(--sunk);
 }
 .arail-item.on {
@@ -4559,8 +4559,10 @@ a.pv-kpi:hover {
   background: var(--highlight);
   color: #fff;
 }
-.arail-item.empty {
+.arail-item:disabled {
   color: var(--muted);
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .arail-item.empty b {
   background: transparent;
@@ -4584,12 +4586,6 @@ a.pv-kpi:hover {
   height: 20px;
   font-size: 10.5px;
 }
-.arail-note {
-  margin: 10px 8px 0;
-  font-size: 11px;
-  line-height: 1.35;
-  color: var(--muted);
-}
 /* Collapsed: numbers only. */
 .arail.collapsed {
   width: 64px;
@@ -4601,8 +4597,7 @@ a.pv-kpi:hover {
   justify-content: center;
 }
 .arail.collapsed .arail-head span,
-.arail.collapsed .arail-item span,
-.arail.collapsed .arail-note {
+.arail.collapsed .arail-item span {
   display: none;
 }
 .arail.collapsed .arail-item {
@@ -4635,8 +4630,7 @@ a.pv-kpi:hover {
     border-bottom: 1px solid var(--line);
     padding: 8px;
   }
-  .arail-head,
-  .arail-note {
+  .arail-head {
     display: none;
   }
   .arail-group,

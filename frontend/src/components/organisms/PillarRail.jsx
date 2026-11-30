@@ -28,7 +28,8 @@ function Item({ id, number, label, title, active, onChange, sub = false }) {
       type="button"
       className={["arail-item", sub && "sub", on && "on", empty && "empty"].filter(Boolean).join(" ")}
       aria-pressed={on}
-      title={empty ? `${title} · no requirements in the register yet` : title}
+      disabled={empty}
+      title={empty ? `${title} · not available yet` : title}
       onClick={() => onChange(id)}
     >
       <b>{number}</b>
@@ -110,7 +111,6 @@ export default function PillarRail({ active, onChange }) {
       {others.map((d) => (
         <Item key={d.id} id={d.id} number={d.number} label={d.short} title={`${d.number} · ${d.name}`} active={active} onChange={onChange} />
       ))}
-      <p className="arail-note">Domains 2–12 have no requirements in the register yet.</p>
     </nav>
   );
 }

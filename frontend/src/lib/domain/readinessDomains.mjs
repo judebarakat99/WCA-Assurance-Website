@@ -51,11 +51,14 @@ export function areaName(area) {
   return (DOMAINS.find((d) => d.id === area) || FAMILY_AREAS.find((f) => f.id === area))?.name || area;
 }
 
-/** Choices for a drop-down: everything, then each domain, with the families under Sporting Infrastructure. */
+/**
+ * Choices for a drop-down, as [value, label, disabled]: everything, then each domain, with the families under
+ * Sporting Infrastructure. Domains with no requirements yet are listed but cannot be chosen.
+ */
 export const AREA_OPTIONS = [
   ["", "All requirements"],
   ...DOMAINS.flatMap((d) => [
-    [d.id, `${d.number} · ${d.name}`],
+    [d.id, `${d.number} · ${d.name}`, !hasRequirements(d.id)],
     ...(d.id === SPORTING ? FAMILY_AREAS.map((f) => [f.id, ` ${f.number} · ${f.name}`]) : []),
   ]),
 ];
