@@ -1,5 +1,5 @@
 {
-  "note": "Sample delivery schedule and cost data for the Project progress page. Dates, budgets and spend are illustrative, not programme figures.",
+  "note": "Sample delivery schedule and cost data for the Project progress page. Dates, budgets and spend are illustrative, not programme figures. Committed is the value of contracts awarded; stage is the delivery stage shown on the Project progress page.",
   "asOf": "2026-11-15",
   "currency": "SAR m",
   "milestones": [
@@ -15,112 +15,140 @@
       "finish": "2027-05-31",
       "budget": 1850,
       "spent": 1150,
+      "committed": 1720,
       "reported": 70,
-      "phase": "Fit-out and commissioning"
+      "phase": "Fit-out and commissioning",
+      "stage": "construction"
     },
     "aramco": {
       "start": "2025-09-01",
       "finish": "2027-01-31",
       "budget": 2900,
       "spent": 2620,
+      "committed": 2860,
       "reported": 88,
-      "phase": "Commissioning"
+      "phase": "Commissioning",
+      "stage": "close-out"
     },
     "prince-faisal-bin-fahad": {
       "start": "2025-08-01",
       "finish": "2027-06-30",
       "budget": 2400,
       "spent": 1310,
+      "committed": 2210,
       "reported": 58,
-      "phase": "Superstructure and roof"
+      "phase": "Superstructure and roof",
+      "stage": "construction"
     },
     "jeddah-central-development": {
       "start": "2025-10-01",
       "finish": "2027-11-30",
       "budget": 3100,
       "spent": 1480,
+      "committed": 2890,
       "reported": 47,
-      "phase": "Superstructure"
+      "phase": "Superstructure",
+      "stage": "construction"
     },
     "king-salman-international": {
       "start": "2026-04-01",
       "finish": "2029-06-30",
       "budget": 7200,
       "spent": 980,
+      "committed": 5900,
       "reported": 12,
-      "phase": "Substructure"
+      "phase": "Substructure",
+      "stage": "construction"
     },
     "prince-mohammed-bin-salman": {
       "start": "2026-05-01",
       "finish": "2029-09-30",
       "budget": 3400,
       "spent": 230,
+      "committed": 2650,
       "reported": 6,
-      "phase": "Enabling works"
+      "phase": "Enabling works",
+      "stage": "construction"
     },
     "new-murabba": {
       "start": "2027-03-01",
       "finish": "2032-06-30",
       "budget": 3800,
       "spent": 95,
+      "committed": 380,
       "reported": 0,
-      "phase": "Design"
+      "phase": "Design",
+      "stage": "design"
     },
     "roshn": {
       "start": "2026-06-01",
       "finish": "2032-03-31",
       "budget": 3300,
       "spent": 120,
+      "committed": 2400,
       "reported": 3,
-      "phase": "Enabling works"
+      "phase": "Enabling works",
+      "stage": "construction"
     },
     "south-riyadh": {
       "start": "2026-09-01",
       "finish": "2032-05-31",
       "budget": 3200,
       "spent": 80,
+      "committed": 2300,
       "reported": 1,
-      "phase": "Site preparation"
+      "phase": "Site preparation",
+      "stage": "construction"
     },
     "king-saud-university": {
       "start": "2029-01-01",
       "finish": "2032-03-31",
       "budget": 900,
       "spent": 0,
+      "committed": 0,
       "reported": 0,
-      "phase": "Design"
+      "phase": "Not started",
+      "stage": "not-started"
     },
     "king-abdullah-sports-city": {
       "start": "2028-06-01",
       "finish": "2032-02-28",
       "budget": 1400,
       "spent": 0,
+      "committed": 0,
       "reported": 0,
-      "phase": "Design"
+      "phase": "Not started",
+      "stage": "not-started"
     },
     "qiddiya-coast": {
       "start": "2026-04-01",
       "finish": "2032-04-30",
       "budget": 3500,
       "spent": 190,
+      "committed": 2600,
       "reported": 5,
-      "phase": "Enabling works"
+      "phase": "Enabling works",
+      "stage": "construction"
     },
     "king-abdullah-economic-city": {
       "start": "2027-01-01",
       "finish": "2032-06-30",
       "budget": 3000,
       "spent": 40,
+      "committed": 600,
       "reported": 0,
-      "phase": "Design"
+      "phase": "Main contract procurement",
+      "stage": "procurement"
     },
     "king-khalid-university": {
       "start": "2029-03-01",
       "finish": "2032-04-30",
       "budget": 850,
       "spent": 0,
+      "committed": 0,
       "reported": 0,
-      "phase": "Design"
+      "phase": "Not started",
+      "stage": "not-started"
     }
   }
 }

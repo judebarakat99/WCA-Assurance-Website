@@ -47,6 +47,52 @@ export const STATUS = {
   "misses-deadline": { tone: "bad", label: "Misses FIFA deadline" },
 };
 
+/** Delivery stages, in order (programme.json gives each stadium's). */
+export const STAGES = [
+  { id: "not-started", label: "Not started" },
+  { id: "design", label: "Design" },
+  { id: "procurement", label: "Procurement" },
+  { id: "construction", label: "Construction" },
+  { id: "close-out", label: "Close-out" },
+];
+
+/**
+ * Stage gates every stadium passes, at a share of its progress (G5 is the planned handover). A gate's planned date is
+ * when the planned S-curve reaches its share; it is achieved once progress does, late once its planned date has
+ * passed without that, and forecast late when the stadium's slip moves it more than ON_TRACK_DAYS. Late milestones
+ * count both.
+ */
+export const GATES = [
+  { id: "G1", label: "Design freeze", at: 10 },
+  { id: "G2", label: "Structure complete", at: 55 },
+  { id: "G3", label: "Construction complete", at: 90 },
+  { id: "G4", label: "Test event ready", at: 97 },
+  { id: "G5", label: "FIFA handover", at: 100 },
+];
+export const GATE_STATUS = {
+  achieved: { tone: "good", label: "Achieved" },
+  late: { tone: "bad", label: "Late" },
+  "at-risk": { tone: "warn", label: "Forecast late" },
+  upcoming: { tone: "mute", label: "Upcoming" },
+};
+
+function gatesOf(plan, actual, slip, asOf) {
+  const duration = daysBetween(plan.start, plan.finish);
+  return GATES.map((g) => {
+    const planned = g.at >= 100 ? plan.finish : addDays(plan.start, sCurveInverse(g.at) * duration);
+    const achieved = actual >= g.at;
+    const forecast = achieved ? planned : addDays(planned, Math.max(slip ?? 0, 0));
+    const status = achieved
+      ? "achieved"
+      : planned < asOf
+        ? "late"
+        : daysBetween(planned, forecast) > ON_TRACK_DAYS
+          ? "at-risk"
+          : "upcoming";
+    return { ...g, planned, forecast, status };
+  });
+}
+
 export const costTone = (cpi) => (cpi == null ? "mute" : cpi >= 0.98 ? "good" : cpi >= 0.9 ? "warn" : "bad");
 
 /** One stadium's delivery row. check: its latest progress check, if any. */
@@ -87,6 +133,7 @@ export function deliveryRow(stadium, plan, check, asOf = PROGRAMME.asOf, deadlin
     name: stadium.name,
     cityId: stadium.cityId,
     phase: plan.phase,
+    stage: plan.stage,
     start: plan.start,
     finish: plan.finish,
     forecast,
@@ -99,7 +146,9 @@ export function deliveryRow(stadium, plan, check, asOf = PROGRAMME.asOf, deadlin
     verified,
     checkStatus: check?.status || null,
     budget: plan.budget,
+    committed: plan.committed ?? plan.spent,
     spent: plan.spent,
+    gates: gatesOf(plan, actual, slip, asOf),
     earnedValue: Math.round(earnedValue),
     plannedValue: Math.round(plannedValue),
     cpi,
@@ -131,7 +180,11 @@ export function delivery(checks = {}, asOf = PROGRAMME.asOf) {
     }));
   const sum = (k) => rows.reduce((t, r) => t + r[k], 0);
   const budget = sum("budget");
+  const committed = sum("committed");
   const spent = sum("spent");
+  const lateGates = rows.flatMap((r) =>
+    r.gates.filter((g) => g.status === "late" || g.status === "at-risk").map((g) => ({ ...g, stadium: r.id })),
+  );
   const earnedValue = sum("earnedValue");
   const plannedValue = sum("plannedValue");
   const measured = rows.filter((r) => r.cpi != null);
@@ -144,7 +197,11 @@ export function delivery(checks = {}, asOf = PROGRAMME.asOf) {
     milestones: PROGRAMME.milestones,
     totals: {
       budget,
+      committed,
       spent,
+      stages: STAGES.map((s) => ({ ...s, count: rows.filter((r) => r.stage === s.id).length })),
+      lateGates: lateGates.length,
+      lateGateStadiums: new Set(lateGates.map((g) => g.stadium)).size,
       earnedValue,
       plannedValue,
       actual: round1((100 * earnedValue) / budget),

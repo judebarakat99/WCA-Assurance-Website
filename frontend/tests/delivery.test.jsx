@@ -65,3 +65,26 @@ test("seeded checks: Aramco on track, Prince Faisal at risk", () => {
   assert.equal(row(d, "aramco").status, "on-track");
   assert.equal(row(d, "prince-faisal-bin-fahad").status, "at-risk");
 });
+
+test("control room: stages, stage gates, committed budget, risks and issues", async () => {
+  const { GATES } = await import("@/lib/domain/delivery.mjs");
+  const { risksAndIssues } = await import("@/lib/domain/deliveryRisks.mjs");
+  const { seedAssessments } = await import("@/lib/domain/assessment.mjs");
+  const d = delivery({});
+  const t = d.totals;
+  assert.equal(t.stages.reduce((n, s) => n + s.count, 0), d.rows.length);
+  assert.ok(t.spent <= t.committed && t.committed <= t.budget);
+  for (const r of d.rows) {
+    assert.equal(r.gates.length, GATES.length, r.id);
+    assert.equal(r.gates.at(-1).planned, r.finish, r.id);
+    for (const g of r.gates) assert.equal(g.status === "achieved", r.actual >= g.at, `${r.id} ${g.id}`);
+  }
+  // Late milestones: late or forecast late, only at stadiums that are slipping.
+  const late = d.rows.flatMap((r) => r.gates.filter((g) => ["late", "at-risk"].includes(g.status)).map(() => r));
+  assert.equal(t.lateGates, late.length);
+  assert.equal(t.lateGateStadiums, new Set(late.map((r) => r.id)).size);
+  assert.ok(late.every((r) => r.slip > 30));
+  const ri = risksAndIssues(seedAssessments(), d.asOf);
+  assert.ok(ri.critical > 0 && ri.critical <= ri.risks);
+  assert.ok(ri.overdue <= ri.issues && ri.issues > 0);
+});
