@@ -1864,11 +1864,17 @@ a.abrief-cta:hover b {
   gap: 10px;
 }
 .rq-status {
+  display: block;
   width: 252px; /* "Non-compliant; waiting for new evidence" on one line */
-  justify-content: center;
   text-align: center;
   white-space: normal;
   line-height: 1.3;
+}
+/* The dot flows with the text, so it always sits where the sentence begins. */
+.rq-status::before {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: 0.12em;
 }
 .rq-act {
   display: flex;
