@@ -17,3 +17,10 @@ backend/data/
 **/__pycache__/
 backend/.pytest_cache/
 backend/.ruff_cache/
+
+# ElevenLabs API key for local narration tooling (written by the ElevenLabs CLI)
+.env.local
+
+# Demo video: the rendered video is over GitHub's 100 MB limit, and the levelled clips are rebuilt by demo-video/tools/level.py
+demo-video/*.mp4
+demo-video/voice/manual/leveled/
